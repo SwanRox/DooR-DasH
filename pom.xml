@@ -46,6 +46,8 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.2</version>
         <configuration>
+          <!-- the course tests read the csv files from the working directory -->
+          <workingDirectory>${project.build.outputDirectory}</workingDirectory>
           <includes>
             <include>**/*Tests.java</include>
           </includes>
