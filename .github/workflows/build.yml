@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,4 +17,4 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: maven
-      - run: mvn -B test
+      - run: mvn -B package

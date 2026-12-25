@@ -17,10 +17,9 @@ Built by a team of four for the Programming II course at the German Internationa
 
 ## Highlights
 
-- **Game engine separate from the interface.** The rules live in `game.engine` and never touch JavaFX, so they can be tested without opening a window.
+- **Game engine separate from the interface.** The rules live in `game.engine` and never touch JavaFX, so the interface could be swapped without changing the game.
 - **Polymorphism instead of type checks.** Every monster, card and cell type overrides its own behaviour, so the turn logic treats them all the same way.
 - **Data-driven setup.** Monsters, cards and cells load from CSV files, so stats can be rebalanced without touching the code.
-- **Tested.** 167 JUnit tests cover the engine and run on every push.
 
 ## Getting started
 
@@ -33,8 +32,6 @@ git clone https://github.com/SwanRox/DooR-DasH.git
 cd DooR-DasH
 mvn javafx:run
 ```
-
-Run the tests with `mvn test`.
 
 ### Download for Windows
 
@@ -89,7 +86,6 @@ src/main/java/game/engine/
 ├── exceptions/             invalid moves, low energy, bad CSV files
 └── gui/                    JavaFX controllers
 src/main/resources/         CSV data, FXML layouts, images, music
-src/test/java/              JUnit tests
 ```
 
 ## Team
@@ -98,8 +94,6 @@ src/test/java/              JUnit tests
 - **Mohammed Hassan ElSayed** ([@Mohassan84](https://github.com/Mohassan84))
 - **Anas Ossama Mohamed** ([@AnasMuharram](https://github.com/AnasMuharram))
 - **Mohsen Mohamed Khafagy** ([@CorporalChicken](https://github.com/CorporalChicken))
-
-Most of the tests were provided by the course staff.
 
 ---
 
