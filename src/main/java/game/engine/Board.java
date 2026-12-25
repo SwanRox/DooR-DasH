@@ -130,7 +130,6 @@ public class Board {
         if (cards.isEmpty()) 
             reloadCards();
         
-        // --- UPDATE THIS METHOD TO STORE THE CARD ---
         Card drawn = cards.remove(0);
         lastDrawnCard = drawn; 
         return drawn;

@@ -1,7 +1,6 @@
 package game.engine.dataloader;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -31,7 +30,6 @@ public class DataLoader {
 			
 
 			if (data.length != 4 && data.length != 5) {
-				System.out.println(data.length);
 				throw new InvalidCSVFormat(nextLine);
 			}
 				

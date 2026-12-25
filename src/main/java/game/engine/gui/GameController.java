@@ -16,7 +16,6 @@ import game.engine.monsters.*;
 import javafx.stage.StageStyle;
 
 
-// NEW IMPORTS FOR ANIMATION & UI SAFETY
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -64,7 +63,7 @@ public class GameController {
     private String[][] originalSpriteGrid = new String[10][10];
     private String[][] spriteGrid = new String[10][10];
     
-    // FRIEND'S SHIELD TRACKING VARIABLES
+    // shield tracking
     private boolean pShieldBroken = false;
     private boolean pShieldUp = false;
     private boolean oShieldBroken = false;
@@ -186,7 +185,7 @@ public class GameController {
 
 
         javafx.scene.layout.VBox layout = new javafx.scene.layout.VBox(20);
-        applyPopupStyle(layout); // <--- Using the helper!
+        applyPopupStyle(layout);
 
         javafx.scene.control.Label title = new javafx.scene.control.Label(card.getName() + "\nCard action: " + card.getDescription());
         title.setStyle("-fx-font-size: 24px; -fx-font-family: 'Berlin Sans FB';");
@@ -197,7 +196,7 @@ public class GameController {
        
         
         javafx.scene.control.Button returnBtn = new javafx.scene.control.Button("Close");
-        applyButtonStyle(returnBtn); // <--- Using the helper!
+        applyButtonStyle(returnBtn);
         returnBtn.setOnAction(e -> popup.close());
         
         layout.getChildren().addAll(title, returnBtn);
@@ -300,7 +299,7 @@ public class GameController {
     }
     
     private void updateGameInfo() {
-        // FRIEND'S SHIELD TRACKING LOGIC
+        // shield tracking
         if (player.isShielded() == true) pShieldUp = true;
         if (opponent.isShielded() == true) oShieldUp = true;
         if (pShieldUp == true && player.isShielded() == false) { pShieldBroken = true; pShieldUp = false; }
@@ -318,7 +317,7 @@ public class GameController {
         String playerShielded = (!player.isShielded()) ? "" : "Player is shielded!";
         String opponentShielded = (!opponent.isShielded()) ? "" : "Opponent is shielded!";
         updatePowerUpInfo();
-        // FRIEND'S SHIELD BROKEN ALERTS
+        // shield broken alerts
         if (pShieldBroken) { playerShielded = "Player's shield was broken!"; pShieldBroken = false; }
         if (oShieldBroken) { opponentShielded = "Opponent's shield was broken!"; oShieldBroken = false; }
         
@@ -364,7 +363,6 @@ public class GameController {
                 if (currentCell instanceof DoorCell) {
                     if(((DoorCell) currentCell).isActivated())
                     {   
-                        System.out.println("Door activated");
                         if(!((DoorCell) currentCell).isOccupied()){
                             imageName = setDoorActive(i,j);
                             if(i==9 && j==0)imageName = "booactive.png";
@@ -477,7 +475,6 @@ public class GameController {
     }
 
     private String setDoorActive(int i, int j){
-            System.out.println(originalSpriteGrid[i][j]);
             String doorNumber = originalSpriteGrid[i][j].charAt(4) + "";
             return "door" +  doorNumber + "active.png";
     }
@@ -501,7 +498,6 @@ public class GameController {
             int visualRow = 9 - i; 
             
             boardGrid.add(imageView, j, visualRow);
-            System.out.println("Original sprite changed to "+ imageName);
             originalSpriteGrid[i][j] = imageName;
 
         } catch (NullPointerException e) {
@@ -533,13 +529,11 @@ public class GameController {
 
     @FXML
     public void onQuestionMarkClicked(ActionEvent event) {
-        System.out.println("Help button clicked in the game!");
         InstructionsController.openInstructions();
     }
     
     @FXML
     public void onReturnButtonClicked(ActionEvent event) {
-        System.out.println("Return Button was clicked in game!");
         try {
             javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("mainmenu.fxml"));
             javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
@@ -552,19 +546,19 @@ public class GameController {
     }
         
     private void updatePowerUpInfo(){
-    	if(playerType == "Dasher"){
+    	if("Dasher".equals(playerType)){
     		playerPowerUpText = "3x roll for " + ((Dasher)player).getMomentumTurns() + " turns!";
     		if(((Dasher)player).getMomentumTurns()==0)playerPowerUpText="";
     	}
-    	if(playerType == "MultiTasker"){
+    	if("MultiTasker".equals(playerType)){
     		playerPowerUpText = "Restored normal speed for "+((MultiTasker)player).getNormalSpeedTurns()+ " turns!";
     		if(((MultiTasker)player).getNormalSpeedTurns()==0)playerPowerUpText="";
     	}
-    	if(opponentType == "Dasher"){
+    	if("Dasher".equals(opponentType)){
     		opponentPowerUpText = "3x roll for " + ((Dasher)opponent).getMomentumTurns() + " turns!";
     		if(((Dasher)opponent).getMomentumTurns()==0)opponentPowerUpText="";
     	}
-    	if(opponentType == "MultiTasker"){
+    	if("MultiTasker".equals(opponentType)){
     		opponentPowerUpText = "Restored normal speed for "+((MultiTasker)opponent).getNormalSpeedTurns()+ " turns!";
     		if(((MultiTasker)opponent).getNormalSpeedTurns()==0)opponentPowerUpText="";
     	}
@@ -625,7 +619,7 @@ public class GameController {
 
                 updateBoardGraphics();
 
-                // MERGED LOGIC: Displays card and guarantees memory is cleared
+                // show the drawn card, then clear it
                 Card drawnCard = Board.getLastDrawnCard(); 
                 if (drawnCard != null) {
                     try {
@@ -646,7 +640,6 @@ public class GameController {
         rollAnimation.play();
     }
 
-    // FRIEND'S SETTINGS METHOD
     @FXML
     public void onSettingsButtonClicked(ActionEvent event){
         SettingsController.openSettings();

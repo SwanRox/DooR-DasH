@@ -9,8 +9,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 import game.engine.Game;
 import game.engine.Role;
@@ -66,7 +64,7 @@ public class PickSideController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("game.fxml"));
             Parent boardRoot = loader.load();
 
-            // 3. CRITICAL STEP: Get the GameController and pass the engine to it
+            // 3. Get the GameController and pass the engine to it
             GameController gameController = loader.getController();
             gameController.setGameEngine(newGame);
 
