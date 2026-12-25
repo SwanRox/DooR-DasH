@@ -137,16 +137,9 @@ public class Board {
 	public void moveMonster(Monster currentMonster, int roll, Monster opponentMonster) throws InvalidMoveException {
 	    Role oldRole = currentMonster.getRole();
 	    int oldPosition = currentMonster.getPosition();
-	    
-	    int currentPosition = currentMonster.getPosition();
-	    
-	    // The Lap Bonus Check: If the new position is smaller than the old one, 
-	    // it means they passed cell 99 and wrapped around to 0+
-	    if (currentPosition < oldPosition) {
-	        currentMonster.alterEnergy(250); 
-	    }
-	    
+
 	    currentMonster.move(roll);
+	    boolean passedLastCell = currentMonster.getPosition() < oldPosition;
 
 	    getCell(currentMonster.getPosition()).onLand(currentMonster, opponentMonster);
 
@@ -154,6 +147,9 @@ public class Board {
 	        currentMonster.setPosition(oldPosition);
 	        throw new InvalidMoveException("Cannot land on opponent!");
 	    }
+
+	    if (passedLastCell)
+	        currentMonster.alterEnergy(Constants.LAP_BONUS);
 	    
 		// To make sure we dont decrement right after getting the confusion card action upon on land
 	

@@ -27,6 +27,8 @@ import java.util.Random;
 
 import org.junit.Test;
 
+import game.engine.Constants;
+
 
 public class Milestone2PublicTests {
 
@@ -6294,7 +6296,7 @@ public class Milestone2PublicTests {
 				Method methodUsePowerup = Class.forName(gamePath).getDeclaredMethod("usePowerup");
 				methodUsePowerup.setAccessible(true);
 				methodUsePowerup.invoke(game);
-				assertEquals("Powerup cost should be deducted after calling usePowerup",(int)intialEnergy-500, fieldEnergy.get(monster));
+				assertEquals("Powerup cost should be deducted after calling usePowerup",(int)intialEnergy-2*Constants.POWERUP_COST, fieldEnergy.get(monster));
 				assertEquals("Powerup effect should be executed after calling usePowerup",true, fieldFreeze.get(opponent));
 				
 			} catch (ClassNotFoundException | NoSuchMethodException | SecurityException | InstantiationException

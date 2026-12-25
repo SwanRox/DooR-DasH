@@ -33,6 +33,9 @@ public final class Constants {
     public static final int WINNING_ENERGY = 750;
     public static final int MIN_ENERGY = 0;
 
+    // wrapping past the last cell
+    public static final int LAP_BONUS = 250;
+
     /* =====================================================
        ================== 5. CELL EFFECTS ==================
        ===================================================== */
