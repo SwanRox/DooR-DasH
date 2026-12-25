@@ -1,0 +1,14 @@
+target/
+bin/
+out/
+*.class
+
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+.DS_Store
+Thumbs.db
