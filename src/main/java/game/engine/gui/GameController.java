@@ -19,6 +19,7 @@ import javafx.stage.StageStyle;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.util.Duration;
 import javafx.scene.control.Button;
 import javafx.event.ActionEvent;
@@ -588,7 +589,8 @@ public class GameController {
 
         rollAnimation.setCycleCount(15);
         
-        rollAnimation.setOnFinished(e -> {
+        // popups can't open while the animation is still running
+        rollAnimation.setOnFinished(e -> Platform.runLater(() -> {
             boolean isInvalid = false;
             String invalidMsg = "";
 
@@ -635,7 +637,7 @@ public class GameController {
             } finally {
                 btn.setDisable(false);
             }
-        });
+        }));
 
         rollAnimation.play();
     }
